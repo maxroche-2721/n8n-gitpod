@@ -1,0 +1,18 @@
+# .gitpod.yml
+# This configuration file will start an n8n instance in Gitpod.
+
+tasks:
+  - name: Install and Run n8n
+    init: |
+      # Installs n8n globally during the prebuild phase
+      npm install -g n8n
+    command: |
+      # Starts the n8n server when the workspace starts
+      n8n
+
+ports:
+  - name: n8n
+    port: 5678
+    onOpen: open-browser
+    visibility: public
+    description: The n8n web interface.
